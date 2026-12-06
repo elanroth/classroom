@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classroom</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Shown while Firebase checks whether someone is already signed in -->
+  <div id="loading" class="screen">Loading…</div>
+
+  <!-- Sign-in screen -->
+  <main id="login" class="screen" hidden>
+    <form id="login-form" class="card">
+      <h1>Classroom</h1>
+      <p class="muted">Sign in to enter your classroom.</p>
+      <label>Email <input id="email" type="email" autocomplete="username" required /></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
+      <button type="submit">Sign in</button>
+      <button type="button" id="reset" class="link">Forgot password?</button>
+      <p id="login-msg" class="msg" role="status"></p>
+    </form>
+  </main>
+
+  <!-- The classroom, only after sign-in -->
+  <div id="app" hidden>
+    <header class="bar">
+      <strong>Classroom</strong>
+      <span class="spacer"></span>
+      <span id="who" class="muted"></span>
+      <button id="signout" class="link">Sign out</button>
+    </header>
+    <main id="classroom">
+      <!-- PLACEHOLDER: replace this image with the real classroom code. -->
+      <img src="assets/classroom.svg" alt="A classroom with a chalkboard, a teacher's desk and rows of student desks" />
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
