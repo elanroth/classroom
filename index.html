@@ -57,7 +57,7 @@
   <form id="login-form" class="card" hidden>
     <h1 aria-label="OT/PT Room"><span aria-hidden="true">O</span><span aria-hidden="true">T</span><span aria-hidden="true">/</span><span aria-hidden="true">P</span><span aria-hidden="true">T</span> <span aria-hidden="true">R</span><span aria-hidden="true">o</span><span aria-hidden="true">o</span><span aria-hidden="true">m</span></h1>
     <p class="sub">Sign in to enter the room.</p>
-    <label>Email <input id="email" type="email" autocomplete="username" required /></label>
+    <label>Email or username <input id="email" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required /></label>
     <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
     <button type="submit" class="btn">Sign in</button>
     <button type="button" id="reset" class="link">Forgot password?</button>
@@ -72,6 +72,15 @@
     const $ = (id) => document.getElementById(id);
     const say = (text, ok = false) => { $("msg").textContent = text; $("msg").classList.toggle("ok", ok); };
 
+    // Short logins like "test" / "test": Firebase needs an email and a password of 6+ characters,
+    // so a name without "@" maps to name@classroom.test and its password gets a fixed suffix.
+    // Real email accounts are passed through unchanged.
+    const USERNAME_DOMAIN = "classroom.test";
+    const PASSWORD_SUFFIX = "#classroom";
+    const toFirebase = (id, password) => id.includes("@")
+      ? { email: id, password }
+      : { email: `${id.toLowerCase()}@${USERNAME_DOMAIN}`, password: password + PASSWORD_SUFFIX };
+
     // Already signed in: go straight to the room.
     onAuthStateChanged(auth, (user) => {
       if (user) location.replace("room/");
@@ -82,9 +91,10 @@
       e.preventDefault();
       say("");
       try {
-        await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+        const { email, password } = toFirebase($("email").value.trim(), $("password").value);
+        await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        say("That email and password didn't match. Try again.");
+        say("That login and password didn't match. Try again.");
         console.error(err);
       }
     });
@@ -92,6 +102,7 @@
     $("reset").addEventListener("click", async () => {
       const email = $("email").value.trim();
       if (!email) { say("Type your email first, then tap this again."); return; }
+      if (!email.includes("@")) { say("Usernames can't reset their password. Ask the person who runs the room."); return; }
       try { await sendPasswordResetEmail(auth, email); } catch (err) { console.error(err); }
       // Same message either way, so the page doesn't reveal which emails have accounts.
       say("If that email has an account, a reset link is on its way.", true);

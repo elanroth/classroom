@@ -37,6 +37,17 @@ These two links are live as they were in the source and still point at Google Dr
 
 Both decks must be shared as "Anyone with the link can view" for visitors to open them.
 
+## Shared login
+
+Anyone can sign in with username **test** and password **test**. Because that login is shared,
+the sign-in is a light lock rather than real protection: anyone who knows it can get in.
+
+How it works: Firebase needs an email and a 6+ character password, so the sign-in page turns a
+username without "@" into `username@classroom.test` and adds `#classroom` to its password. The
+Firebase account is `test@classroom.test` with password `test#classroom`. To retire this login,
+delete that user in the Firebase console. To add another username, add a user named
+`name@classroom.test` whose password is the chosen password followed by `#classroom`.
+
 ## Giving someone access
 
 There is no sign-up form. Add people yourself:
