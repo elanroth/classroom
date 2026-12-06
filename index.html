@@ -2,41 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Classroom</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Open Tabs OT/PT Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+  <style>
+    /* Same tokens as the room (room/index.html) so sign-in looks like part of it. */
+    :root {
+      --bg: #F1F3F9; --ink: #1F2A44; --muted: #56627C; --card: #FFFFFF; --soft: #F5F6FB; --line: #D9DDEA;
+      --red: #E0443A; --orange: #E07A12; --blue: #2F6FDB; --green: #23935E; --purple: #7E52CF; --frame: #3A4A6B;
+      --shadow: 0 10px 30px rgba(31,42,68,.14);
+      --f-display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+      --f-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #141A2A; --ink: #EEF2FA; --muted: #A6B1C8; --card: #1D2639; --soft: #243049; --line: #34405A;
+        --red: #FF7A6E; --orange: #FFA94D; --blue: #7AA8FF; --green: #5BD39A; --purple: #B79BFF; --shadow: 0 10px 30px rgba(0,0,0,.45); }
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px max(16px, env(safe-area-inset-left));
+      background: var(--bg); color: var(--ink); font: 16px/1.5 var(--f-body); }
+    .card { width: min(420px, 100%); background: var(--card); border: 6px solid var(--frame); border-radius: 26px;
+      box-shadow: var(--shadow); padding: 28px 28px 22px; display: grid; gap: 14px; }
+    h1 { margin: 0; font: 800 clamp(2.1rem, 8vw, 3rem)/1 var(--f-display); letter-spacing: .5px; }
+    h1 span:nth-child(5n+1) { color: var(--red); }
+    h1 span:nth-child(5n+2) { color: var(--blue); }
+    h1 span:nth-child(5n+3) { color: var(--orange); }
+    h1 span:nth-child(5n+4) { color: var(--green); }
+    h1 span:nth-child(5n+5) { color: var(--purple); }
+    .sub { margin: 0; color: var(--muted); font-weight: 700; font-size: 1.05rem; }
+    label { display: grid; gap: 4px; font-weight: 800; font-size: .95rem; }
+    input { font: 600 1rem var(--f-body); color: var(--ink); background: var(--soft); padding: 10px 14px;
+      border: 2px solid var(--line); border-radius: 14px; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .btn { font: 800 1rem var(--f-body); border: 0; border-radius: 999px; padding: 10px 18px; background: var(--blue);
+      color: #fff; cursor: pointer; }
+    @media (prefers-color-scheme: dark) { .btn { color: #0E1526; } }
+    .link { font: 700 .95rem var(--f-body); background: none; border: 0; color: var(--blue); cursor: pointer; padding: 2px; justify-self: center; }
+    .msg { margin: 0; min-height: 1.4em; font-weight: 700; font-size: .95rem; color: var(--red); text-align: center; }
+    .msg.ok { color: var(--green); }
+    .brand { justify-self: center; display: inline-block; background: #fff; border-radius: 10px; padding: 4px 6px;
+      box-shadow: 0 2px 8px rgba(31,42,68,.18); transition: transform .18s; }
+    .brand:hover { transform: translateY(-2px); }
+    .brand img { display: block; width: 180px; height: auto; }
+    .loading { color: var(--muted); font: 700 1.1rem var(--f-body); }
+  </style>
 </head>
 <body>
-  <!-- Shown while Firebase checks whether someone is already signed in -->
-  <div id="loading" class="screen">Loading…</div>
+  <p id="loading" class="loading">Loading…</p>
 
-  <!-- Sign-in screen -->
-  <main id="login" class="screen" hidden>
-    <form id="login-form" class="card">
-      <h1>Classroom</h1>
-      <p class="muted">Sign in to enter your classroom.</p>
-      <label>Email <input id="email" type="email" autocomplete="username" required /></label>
-      <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
-      <button type="submit">Sign in</button>
-      <button type="button" id="reset" class="link">Forgot password?</button>
-      <p id="login-msg" class="msg" role="status"></p>
-    </form>
-  </main>
+  <form id="login-form" class="card" hidden>
+    <h1 aria-label="OT/PT Room"><span aria-hidden="true">O</span><span aria-hidden="true">T</span><span aria-hidden="true">/</span><span aria-hidden="true">P</span><span aria-hidden="true">T</span> <span aria-hidden="true">R</span><span aria-hidden="true">o</span><span aria-hidden="true">o</span><span aria-hidden="true">m</span></h1>
+    <p class="sub">Sign in to enter the room.</p>
+    <label>Email <input id="email" type="email" autocomplete="username" required /></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required /></label>
+    <button type="submit" class="btn">Sign in</button>
+    <button type="button" id="reset" class="link">Forgot password?</button>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <a class="brand" href="https://opentabsot.org" target="_blank" rel="noopener" aria-label="Open Tabs (opens in a new tab)">
+      <img src="assets/open-tabs-logo.png" alt="Open Tabs" width="400" height="65" />
+    </a>
+  </form>
 
-  <!-- The classroom, only after sign-in -->
-  <div id="app" hidden>
-    <header class="bar">
-      <strong>Classroom</strong>
-      <span class="spacer"></span>
-      <span id="who" class="muted"></span>
-      <button id="signout" class="link">Sign out</button>
-    </header>
-    <main id="classroom">
-      <!-- PLACEHOLDER: replace this image with the real classroom code. -->
-      <img src="assets/classroom.svg" alt="A classroom with a chalkboard, a teacher's desk and rows of student desks" />
-    </main>
-  </div>
+  <script type="module">
+    import { auth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail } from "./auth.js";
+    const $ = (id) => document.getElementById(id);
+    const say = (text, ok = false) => { $("msg").textContent = text; $("msg").classList.toggle("ok", ok); };
 
-  <script type="module" src="app.js"></script>
+    // Already signed in: go straight to the room.
+    onAuthStateChanged(auth, (user) => {
+      if (user) location.replace("room/");
+      else { $("loading").hidden = true; $("login-form").hidden = false; }
+    });
+
+    $("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      say("");
+      try {
+        await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+      } catch (err) {
+        say("That email and password didn't match. Try again.");
+        console.error(err);
+      }
+    });
+
+    $("reset").addEventListener("click", async () => {
+      const email = $("email").value.trim();
+      if (!email) { say("Type your email first, then tap this again."); return; }
+      try { await sendPasswordResetEmail(auth, email); } catch (err) { console.error(err); }
+      // Same message either way, so the page doesn't reveal which emails have accounts.
+      say("If that email has an account, a reset link is on its way.", true);
+    });
+  </script>
 </body>
 </html>

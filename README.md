@@ -1,8 +1,8 @@
-# Classroom
+# Classroom: Open Tabs OT/PT Room
 
-A small static site that shows your classroom after you sign in.
+The Open Tabs OT/PT Room, an interactive illustrated therapy room, behind a Firebase sign-in.
 
-- **Live site:** https://elanroth.github.io/classroom/
+- **Live site:** https://elanroth.github.io/classroom/ (sign-in page; the room is at `/classroom/room/`)
 - **Hosting:** GitHub Pages, served from the `main` branch of this public repo.
 - **Sign-in:** Firebase Authentication (email + password), project `classroom-elanroth`.
 
@@ -10,12 +10,32 @@ A small static site that shows your classroom after you sign in.
 
 | File | What it is |
 |---|---|
-| `index.html` | The page: a sign-in form, and the classroom shown after sign-in |
-| `app.js` | Firebase sign-in, sign-out and password reset |
+| `index.html` | Sign-in page, styled to match the room. Sends signed-in people to `room/`. |
+| `room/index.html` | **The room.** This is `source/index.html` from the handoff package, byte for byte, with two changes listed below. |
+| `auth.js` | Shared Firebase sign-in setup |
+| `auth-guard.js` | Keeps the room hidden until someone is signed in, and adds "Sign out" to the room's footer line |
 | `firebase-config.js` | Public Firebase project config (not a secret) |
-| `style.css` | Styles |
-| `assets/classroom.svg` | Placeholder classroom picture: replace it with the real classroom |
+| `assets/open-tabs-logo.png` | Logo for the sign-in page |
+| `handoff/` | The handoff package's `README.md`, `SPEC.md` (the full spec of the room) and screenshots, kept for reference |
 | `firebase.json` | Firebase settings; turns on email/password sign-in |
+
+## Changes from the handoff source
+
+`room/index.html` differs from the handoff's `source/index.html` in only two places:
+
+1. **Sign-in gate:** two tags at the very start of `<head>` (a style that hides the page and a script that loads `auth-guard.js`).
+2. **Downloads:** `useCap("downloads")` falls back to a normal browser download when the page isn't running inside Claude (SPEC.md §16), so "Save printable PDF" and "Save picture" work on this site.
+
+Everything else, including all text, styles, behaviors, storage keys, images and links, is unchanged.
+
+## Google Drive links (to revisit)
+
+These two links are live as they were in the source and still point at Google Drive:
+
+- **Computer → Morning Chill:** https://docs.google.com/presentation/d/13t5HBcG6wWfZh1qjPFtgcTglTzuUx0P9VxcQCI65Q14/edit
+- **Movement Spinner → Movement Videos:** https://docs.google.com/presentation/d/1rdAIyT0RCCJqRTcnuWMTmHUnofltM2Du/edit?usp=sharing&ouid=112278462222808990581&rtpof=true&sd=true
+
+Both decks must be shared as "Anyone with the link can view" for visitors to open them.
 
 ## Giving someone access
 
@@ -35,8 +55,14 @@ Then open http://localhost:8000.
 
 ## What the lock does and does not protect
 
-The sign-in hides the classroom from anyone without an account, but everything in this repo
-is public and downloaded by the browser, so a determined person could read `index.html` or the picture
-directly from the Pages URL. That is fine for a placeholder. When the classroom holds anything
-truly private, keep that content in Firestore or Firebase Storage with security rules that
-require a signed-in user, and load it from `app.js` after sign-in.
+The sign-in keeps the room off screen for anyone without an account, but this repo is public and
+its files are downloaded by the browser, so a determined person could open `room/index.html`'s
+source directly. That's fine for the room as it is. Anything truly private (student data, for
+example) should live in Firestore or Firebase Storage with security rules that require a
+signed-in user, and be loaded after sign-in.
+
+## Credits
+
+The First / Then picture symbols are from **Mulberry Symbols by Steve Lee, CC BY-SA 4.0
+(mulberrysymbols.org)**; four were drawn to match. The handoff notes that the source of the
+spinner poster and move pictures isn't recorded, so check their rights before use beyond the school.
