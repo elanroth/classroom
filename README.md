@@ -3,7 +3,7 @@
 A small static site that shows your classroom after you sign in.
 
 - **Live site:** https://elanroth.github.io/classroom/
-- **Hosting:** GitHub Pages, served from the `main` branch of this private repo.
+- **Hosting:** GitHub Pages, served from the `main` branch of this public repo.
 - **Sign-in:** Firebase Authentication (email + password), project `classroom-elanroth`.
 
 ## Files
@@ -36,7 +36,7 @@ Then open http://localhost:8000.
 ## What the lock does and does not protect
 
 The sign-in hides the classroom from anyone without an account, but everything in this repo
-is downloaded by the browser, so a determined person could read `index.html` or the picture
+is public and downloaded by the browser, so a determined person could read `index.html` or the picture
 directly from the Pages URL. That is fine for a placeholder. When the classroom holds anything
 truly private, keep that content in Firestore or Firebase Storage with security rules that
 require a signed-in user, and load it from `app.js` after sign-in.
