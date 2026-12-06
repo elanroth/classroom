@@ -33,12 +33,12 @@
   <rect x="600" y="355" width="48" height="20" fill="#f2f2ea" stroke="#999"/>
 
   <!-- Student desks: three rows -->
-  <g id="desk">
+  <defs><g id="desk">
     <rect x="-70" y="0" width="140" height="16" rx="4" fill="#d9a066"/>
     <rect x="-62" y="16" width="8" height="46" fill="#5a5a5a"/>
     <rect x="54" y="16" width="8" height="46" fill="#5a5a5a"/>
     <rect x="-40" y="30" width="80" height="10" rx="3" fill="#3f6fa0"/>
-  </g>
+  </g></defs>
   <use href="#desk" x="200" y="470"/><use href="#desk" x="420" y="470"/><use href="#desk" x="680" y="470"/><use href="#desk" x="900" y="470"/>
   <use href="#desk" x="150" y="560"/><use href="#desk" x="400" y="560"/><use href="#desk" x="700" y="560"/><use href="#desk" x="950" y="560"/>
 </svg>
