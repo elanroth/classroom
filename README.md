@@ -13,11 +13,31 @@ The Open Tabs OT/PT Room, an interactive illustrated therapy room, behind a Fire
 | `index.html` | Sign-in page, styled to match the room. Sends signed-in people to `room/`. |
 | `room/index.html` | **The room.** This is `source/index.html` from the handoff package, byte for byte, with two changes listed below. |
 | `auth.js` | Shared Firebase sign-in setup |
-| `auth-guard.js` | Keeps the room hidden until someone is signed in, and adds "Sign out" to the room's footer line |
+| `auth-guard.js` | Keeps the room hidden until someone is signed in, adds the view bar (OT/PT · Editor · Sign out) and starts the editor |
+| `room/editor.js` | The Editor view (`room/?view=editor`): build your own classroom from the room's widgets |
 | `firebase-config.js` | Public Firebase project config (not a secret) |
 | `assets/open-tabs-logo.png` | Logo for the sign-in page |
 | `handoff/` | The handoff package's `README.md`, `SPEC.md` (the full spec of the room) and screenshots, kept for reference |
 | `firebase.json` | Firebase settings; turns on email/password sign-in |
+
+## Views
+
+A bar at the top of the room switches between views. Add more in `VIEWS` in `auth-guard.js`.
+
+- **OT/PT** (`room/`): the Open Tabs OT/PT Room exactly as it came in the handoff.
+- **Editor** (`room/?view=editor`): starts with an empty classroom. Drag widgets from the list
+  into the room, drag them around, or drag one out of the room to remove it. "Start from" offers
+  ready-made rooms (Empty, Morning meeting, Calm corner, Movement room, Table work, Full OT/PT room),
+  and the wall color can change. **Play** mode makes every widget open its real activity.
+
+How the editor works: it uses the real room drawing. The room's SVG labels each object with a
+comment (`<!-- calendar -->`, `<!-- desk -->`, …); the editor groups each object's parts into a
+widget it can hide and move, and puts the wall and floor behind everything. Each widget exists
+once (there is one calendar, one swing, …), because each is the room's real object.
+
+Saving: the classroom being edited and any named classrooms are kept **in this browser**
+(`localStorage` keys `classroom-editor-draft` and `classroom-editor-saved`), so they don't follow
+a person to another computer yet. Moving them into Firestore per account would fix that.
 
 ## Changes from the handoff source
 
